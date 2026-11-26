@@ -16,7 +16,7 @@ export function initRing() {
 
 export function load(s, en) {
   if (S.slot[s] === en.pano) return;
-  S.slot[s] = en.pano; const p = S.pans[s].p;
+  S.slot[s] = en.pano; S.loads++; const p = S.pans[s].p;
   p.setPano(en.pano); p.setPov({ heading: en.heading + S.look, pitch: 0 }); p.setZoom(1);
 }
 

@@ -8,11 +8,12 @@ import { initOverlay } from "./overlay.js";
 import { initControls } from "./controls.js";
 import { start } from "./graph.js";
 import { frame } from "./loop.js";
+import { initDebug } from "./debug.js";
 
 window.initApp = function () {
   initRing();
-  $("setup").hidden = true; $("hud").hidden = false; $("mm").hidden = false; $("cmp").hidden = false; $("mmb").hidden = false;
-  initMap(); initOverlay(); initControls();
+  $("setup").hidden = true; $("hud").hidden = false; $("mmw").hidden = false; $("cmp").hidden = $("info").hidden = false;
+  initMap(); initOverlay(); initControls(); initDebug();
   start($("pre").value);
   requestAnimationFrame(frame);
 };

@@ -5,8 +5,12 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <div id="stage"></div>
 <svg id="ov"></svg>
-<div id="mm" hidden></div><button id="mmb" title="Enlarge map" hidden>⤢</button>
+<div id="mmw" hidden><div id="mm"></div><div id="mmd" class="grip" title="Drag to move">✥</div><div id="mmr" class="grip" title="Drag to resize">⇙</div><button id="mmc" title="Recentre on the car">⌖</button><button id="mmb" title="Enlarge map">⤢</button></div>
 <div id="cmp" hidden><svg viewBox="-24 -24 48 48"><g id="cmpd"><circle r="21" fill="rgba(0,0,0,.6)" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M0-19L4-12H-4Z" fill="#ff5a4d"/><text y="-5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">N</text></g><path d="M0-24L3-19H-3Z" fill="#ffee33"/></svg><b id="cmpt">N 0°</b></div>
+<div id="info" hidden></div>
+<div id="dbg" hidden><div><b>Street View URL</b><button id="dbgx" title="Close">✕</button></div>
+  <input id="dbgu" type="text" readonly spellcheck="false">
+  <div><button id="dbgc">Copy</button><a id="dbgo" href="#" target="_blank" rel="noopener">Open in new tab</a><small>Updates live; click the box to freeze it</small></div></div>
 <div id="msg"></div><div id="hint"></div>
 
 <div id="setup">
@@ -30,8 +34,8 @@
     <option value="36.5108709,-104.918716">Cimarron, New Mexico</option>
   </select>
   <input id="loc" placeholder="lat,lng or address"><button id="go">Go</button>
-  <button id="fs">Fullscreen</button>
-  <small>Space pause · arrows choose direction · hold A/D look left/right · +/- speed · H hide</small>
+  <button id="fs">Fullscreen</button><button id="dbgb" title="Show a Street View URL for this view (U)">URL</button>
+  <small>Space pause · arrows choose direction · A/D look 15° left/right · C centre · +/- speed · H hide</small>
 </div>
 
 <script type="module" src="js/main.js"></script>

@@ -3,12 +3,12 @@ import { LOOK, MPD, rad, sd, msg, flash } from "./util.js";
 import { S } from "./state.js";
 import { showPre } from "./choose.js";
 
-export const getPano = req => new Promise(r => S.svc.getPanorama(req, (d, s) => r(s === "OK" ? d : null)));
+export const getPano = req => new Promise(r => (S.lookups++, S.svc.getPanorama(req, (d, s) => r(s === "OK" ? d : null))));
 
 // One graph node: panorama + the distinct ways to continue from it (opts), grouped by direction.
 export function mkE(d, h, all) {
   const ll = { lat: d.location.latLng.lat(), lng: d.location.latLng.lng() };
-  const links = (d.links || []).filter(l => l && l.pano != null).map(l => ({ pano: l.pano, heading: l.heading, rel: sd(l.heading, h) }));
+  const links = (d.links || []).filter(l => l && l.pano != null).map(l => ({ pano: l.pano, heading: l.heading, rel: sd(l.heading, h), desc: l.description || "" }));
   const fw = (all ? links : links.filter(l => Math.abs(l.rel) <= 150)).sort((a, b) => a.rel - b.rel), cl = [];
   for (const l of fw) { const p = cl[cl.length - 1];
     if (p && l.rel - p.rel < 25) { if (Math.abs(l.rel) < Math.abs(p.rel)) cl[cl.length - 1] = l } else cl.push(l) }
@@ -43,7 +43,7 @@ export async function fill() {
     const o = from.chosen, d = await getPano({ pano: o.pano });
     if (g !== S.gen) continue;
     if (!d) { msg("Lost the trail"); break }
-    const en = mkE(d, o.heading);
+    const en = mkE(d, o.heading); en.via = o;                     // via = the link we arrived by (its desc is the road name)
     if (en.junction && S.pre) { const p = optFor(en, S.pre); S.pre = null; showPre(); if (p) en.chosen = p; else flash("No such turn at the next junction") }
     S.queue.push(en); S.mapDirty = true;
   }

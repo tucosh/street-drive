@@ -10,7 +10,22 @@ export function chooseOpt(J, o) {
   fill();
 }
 
+// U-turn means "turn around right here", wherever we are (not just at a junction). It is queued and
+// applied by the frame loop the moment the car is sitting on a panorama (e === 0).
+export function uturn() {
+  S.uturnReq = true;
+  if (S.e > 0) S.T = Math.min(S.T, 350);                   // mid-step: finish the step quickly, then turn
+}
+export function doUturn() {
+  S.uturnReq = false;
+  const c = S.curr, b = c.back;
+  if (!b) return flash("Can't turn around here");
+  S.gen++; S.queue = []; c.chosen = b; S.pre = null; showPre(); S.mapDirty = true;
+  startRot(); fill();
+}
+
 export function pickDir(dir) {
+  if (dir === "B") return uturn();
   const J = undecided();
   if (!J) { S.pre = dir; showPre(); return }
   const o = optFor(J, dir);
