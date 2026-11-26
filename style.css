@@ -13,6 +13,13 @@ input[type=range]{padding:0;width:120px}input[type=checkbox]{padding:0}
 #msg,#hint{position:fixed;left:50%;transform:translateX(-50%);z-index:10;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:8px}
 #msg{top:12px}#hint{bottom:84px;background:rgba(40,160,90,.85)}
 #msg:empty,#hint:empty{display:none}
-#mm{position:fixed;top:12px;right:12px;width:240px;height:240px;z-index:11;border:2px solid rgba(255,255,255,.5);border-radius:12px;overflow:hidden}
+#mm{position:fixed!important;top:12px;right:12px;width:240px;height:240px;z-index:11;border:2px solid rgba(255,255,255,.5);border-radius:12px;overflow:hidden}
 @media(max-width:600px){#mm{width:140px;height:140px}}
+#mm.big{width:min(80vw,1000px);height:min(75vh,760px)}
+#mmb{position:fixed;top:18px;right:18px;z-index:12;width:30px;height:30px;padding:0;line-height:1;background:rgba(0,0,0,.7)}
+#mmb[hidden]{display:none}
+#cmp{position:fixed;top:12px;left:12px;z-index:11;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.65);padding:4px 12px 4px 4px;border-radius:30px}
+#cmp[hidden]{display:none}
+#cmp svg{width:48px;height:48px}
+#cmp b{min-width:56px;font-variant-numeric:tabular-nums}
 small{opacity:.7}

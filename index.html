@@ -5,12 +5,13 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <div id="stage"></div>
 <svg id="ov"></svg>
-<div id="mm" hidden></div>
+<div id="mm" hidden></div><button id="mmb" title="Enlarge map" hidden>⤢</button>
+<div id="cmp" hidden><svg viewBox="-24 -24 48 48"><g id="cmpd"><circle r="21" fill="rgba(0,0,0,.6)" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M0-19L4-12H-4Z" fill="#ff5a4d"/><text y="-5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">N</text></g><path d="M0-24L3-19H-3Z" fill="#ffee33"/></svg><b id="cmpt">N 0°</b></div>
 <div id="msg"></div><div id="hint"></div>
 
 <div id="setup">
   <h2>Street Drive</h2>
-  <p>Enter a Google Maps API key with the <b>Maps JavaScript API</b> enabled.<br><small>The key is kept only in this browser.</small></p>
+  <p>Put your Google Maps API key in <code>api-key.txt</code> next to this page, or enter it below.<br><small>It needs the <b>Maps JavaScript API</b> enabled. A typed key is kept only in this browser.</small></p>
   <input id="key" placeholder="API key" autocomplete="off">
   <button id="save">Start</button>
 </div>
@@ -21,16 +22,17 @@
   <label><input type="checkbox" id="stp" checked> Stop at junctions</label>
   <label>Speed <input id="spd" type="range" min="5" max="120" value="30"> <span id="spv">30</span> km/h</label>
   <select id="pre">
+    <option value="48.8355798,2.2307095">Rue de Bellevue</option>
     <option value="35.3253,-112.8732">Route 66, Arizona</option>
     <option value="36.2704,-121.8081">Highway 1, Big Sur</option>
-    <option value="46.5617,8.3320">Grimsel Pass, Switzerland</option>
-    <option value="35.6595,139.7005">Shibuya, Tokyo</option>
-    <option value="40.7580,-73.9855">Times Square, New York</option>
+    <option value="48.8691505,2.2778827">Rue Spontini, Paris</option>
+    <option value="45.5062367,-73.5765219">McGill</option>
+    <option value="36.5108709,-104.918716">Cimarron, New Mexico</option>
   </select>
   <input id="loc" placeholder="lat,lng or address"><button id="go">Go</button>
   <button id="fs">Fullscreen</button>
-  <small>Space pause · arrows choose direction · +/- speed · H hide</small>
+  <small>Space pause · arrows choose direction · hold A/D look left/right · +/- speed · H hide</small>
 </div>
 
-<script src="app.js"></script>
+<script type="module" src="js/main.js"></script>
 </body></html>
