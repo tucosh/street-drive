@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Street Drive</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage"></div>
+<svg id="ov"></svg>
+<div id="mm" hidden></div>
+<div id="msg"></div><div id="hint"></div>
+
+<div id="setup">
+  <h2>Street Drive</h2>
+  <p>Enter a Google Maps API key with the <b>Maps JavaScript API</b> enabled.<br><small>The key is kept only in this browser.</small></p>
+  <input id="key" placeholder="API key" autocomplete="off">
+  <button id="save">Start</button>
+</div>
+
+<div id="hud" hidden>
+  <button id="pp">Pause</button>
+  <button data-d="L">◀ Left</button><button data-d="S">▲ Ahead</button><button data-d="R">Right ▶</button><button data-d="B">▼ U-turn</button>
+  <label><input type="checkbox" id="stp" checked> Stop at junctions</label>
+  <label>Speed <input id="spd" type="range" min="5" max="120" value="30"> <span id="spv">30</span> km/h</label>
+  <select id="pre">
+    <option value="35.3253,-112.8732">Route 66, Arizona</option>
+    <option value="36.2704,-121.8081">Highway 1, Big Sur</option>
+    <option value="46.5617,8.3320">Grimsel Pass, Switzerland</option>
+    <option value="35.6595,139.7005">Shibuya, Tokyo</option>
+    <option value="40.7580,-73.9855">Times Square, New York</option>
+  </select>
+  <input id="loc" placeholder="lat,lng or address"><button id="go">Go</button>
+  <button id="fs">Fullscreen</button>
+  <small>Space pause · arrows choose direction · +/- speed · H hide</small>
+</div>
+
+<script src="app.js"></script>
+</body></html>
