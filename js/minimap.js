@@ -45,11 +45,12 @@ function initBox() {
 
 export function initMap() {
   S.map = new google.maps.Map($("mm"), { center: { lat: 0, lng: 0 }, zoom: 17, disableDefaultUI: true, zoomControl: true,
-    draggable: true, gestureHandling: "greedy", clickableIcons: false, keyboardShortcuts: false });
-  S.mk = new google.maps.Marker({ map: S.map, zIndex: 9, icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 5,
+    draggable: true, gestureHandling: "greedy", clickableIcons: false, keyboardShortcuts: false,
+    draggableCursor: "crosshair", draggingCursor: "grabbing" });          // crosshair = click to drive there; drag still pans
+  S.mk = new google.maps.Marker({ map: S.map, zIndex: 9, clickable: false, icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 5,
     fillColor: "#ffee33", fillOpacity: 1, strokeColor: "#000", strokeWeight: 1, rotation: 0 } });
-  S.trail = new google.maps.Polyline({ map: S.map, strokeColor: "#fff", strokeOpacity: .75, strokeWeight: 3 });
-  S.upl = new google.maps.Polyline({ map: S.map, strokeColor: "#4dd2ff", strokeWeight: 5, zIndex: 2 });
+  S.trail = new google.maps.Polyline({ map: S.map, strokeColor: "#fff", strokeOpacity: .75, strokeWeight: 3, clickable: false });
+  S.upl = new google.maps.Polyline({ map: S.map, strokeColor: "#4dd2ff", strokeWeight: 5, zIndex: 2, clickable: false });
   // Blue lines on roads that have Street View, like the Street View web page.
   new google.maps.StreetViewCoverageLayer().setMap(S.map);
 

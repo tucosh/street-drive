@@ -2,7 +2,7 @@
 import { $, clamp, dist, sd } from "./util.js";
 import { S } from "./state.js";
 import { blocked, fill } from "./graph.js";
-import { startRot, doUturn } from "./choose.js";
+import { startRot, doUturn, turnAhead } from "./choose.js";
 import { load, render, applyViews } from "./ring.js";
 import { overlay } from "./overlay.js";
 import { updateMap } from "./minimap.js";
@@ -43,6 +43,6 @@ export function frame(now) {
   const cam = nx && e > 0 ? { lat: curr.ll.lat + (nx.ll.lat - curr.ll.lat) * e, lng: curr.ll.lng + (nx.ll.lng - curr.ll.lng) * e } : curr.ll;
   const ch = nx && e > 0 ? base + sd(nx.heading, curr.heading) * e : base;
   overlay(cam, ch + S.look); updateMap(now, cam, ch); updateCompass(ch + S.look); updateInfo(cam); updateDebug(now, cam, ch + S.look);   // view heading = travel heading + head turn
-  const h = blocked() ? "Junction: choose ← ↑ → ↓ or click an arrow" : "";
+  const h = blocked() ? "Junction: choose ← ↑ → ↓ or click an arrow" : turnAhead(cam);
   if (h !== S.lastHint) { S.lastHint = h; $("hint").textContent = h }
 }

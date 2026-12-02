@@ -23,19 +23,19 @@
 <div id="hud" hidden>
   <button id="pp">Pause</button>
   <button data-d="L">◀ Left</button><button data-d="S">▲ Ahead</button><button data-d="R">Right ▶</button><button data-d="B">▼ U-turn</button>
-  <label><input type="checkbox" id="stp" checked> Stop at junctions</label>
+  <label><input type="checkbox" id="stp"> Stop at junctions</label>
   <label>Speed <input id="spd" type="range" min="5" max="120" value="30"> <span id="spv">30</span> km/h</label>
   <select id="pre">
+    <option value="36.5108709,-104.918716">Cimarron, New Mexico</option>
     <option value="48.8355798,2.2307095">Rue de Bellevue</option>
-    <option value="35.3253,-112.8732">Route 66, Arizona</option>
+    <option value="38.8823367,-105.0712463">Pikes Peak Highway</option>
     <option value="36.2704,-121.8081">Highway 1, Big Sur</option>
     <option value="48.8691505,2.2778827">Rue Spontini, Paris</option>
     <option value="45.5062367,-73.5765219">McGill</option>
-    <option value="36.5108709,-104.918716">Cimarron, New Mexico</option>
   </select>
   <input id="loc" placeholder="lat,lng or address"><button id="go">Go</button>
   <button id="fs">Fullscreen</button><button id="dbgb" title="Show a Street View URL for this view (U)">URL</button>
-  <small>Space pause · arrows choose direction · A/D look 15° left/right · C centre · +/- speed · H hide</small>
+  <small>Space pause · arrows pick a turn (early is fine, Esc cancels) · A/D look 15° left/right · C centre · +/- speed · H hide</small>
 </div>
 
 <script type="module" src="js/main.js"></script>

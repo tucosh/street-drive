@@ -2,7 +2,7 @@
 import { $, clamp } from "./util.js";
 import { S } from "./state.js";
 import { fill, start } from "./graph.js";
-import { pickDir } from "./choose.js";
+import { pickDir, cancelPre } from "./choose.js";
 import { toggleDebug } from "./debug.js";
 
 const setSpeed = v => { S.speed = clamp(v, 5, 120); $("spd").value = S.speed; $("spv").textContent = S.speed };
@@ -25,6 +25,7 @@ export function initControls() {
     else if (k.toLowerCase() === "a") { if (!ev.repeat) look(-LOOK_STEP) }
     else if (k.toLowerCase() === "d") { if (!ev.repeat) look(LOOK_STEP) }
     else if (k.toLowerCase() === "c") look(0);
+    else if (k === "Escape") cancelPre();                                // cancels a registered turn
     else if (k.toLowerCase() === "u") toggleDebug();
     else if (k === " ") { ev.preventDefault(); $("pp").click() }
     else if (k === "+" || k === "=") setSpeed(S.speed + 5);

@@ -1,8 +1,8 @@
 // Junction decisions: picking a direction, pre-selecting, and rotating the view for turns.
-import { sd } from "./util.js";
+import { sd, dist } from "./util.js";
 import { S } from "./state.js";
 import { optFor, undecided, fill } from "./graph.js";
-import { flash } from "./util.js";
+import { flash, msg } from "./util.js";
 
 export function chooseOpt(J, o) {
   J.chosen = o; S.pre = null; showPre(); S.mapDirty = true;
@@ -20,6 +20,7 @@ export function doUturn() {
   S.uturnReq = false;
   const c = S.curr, b = c.back;
   if (!b) return flash("Can't turn around here");
+  msg("");                                                 // clear a lingering "End of the road"
   S.gen++; S.queue = []; c.chosen = b; S.pre = null; showPre(); S.mapDirty = true;
   startRot(); fill();
 }
@@ -27,10 +28,35 @@ export function doUturn() {
 export function pickDir(dir) {
   if (dir === "B") return uturn();
   const J = undecided();
-  if (!J) { S.pre = dir; showPre(); return }
+  if (!J && !S.stopMode) {                                 // not stopping: the next junction may already be planned (auto-straight), so re-decide it
+    const k = S.queue.findIndex(q => q.junction);
+    if (k >= 0) {
+      const q = S.queue[k], o = optFor(q, dir);
+      if (!o) return flash("No such turn at the next junction");
+      q.chosen = o; S.queue.length = k + 1; S.gen++; S.mapDirty = true; fill(); return;
+    }
+  }
+  if (!J) { S.pre = dir; showPre(); return }                // registered now, applied when the next junction is planned
   const o = optFor(J, dir);
   if (!o) return flash("No option that way");
   chooseOpt(J, o);
+}
+
+export function cancelPre() { if (S.pre) { S.pre = null; showPre() } }
+
+// Text for the "turn registered" indicator: a pending pre-pick, or a turn already set at a planned junction ahead.
+const WORD = { L: "left", R: "right", S: "straight ahead" };
+export function turnAhead(cam) {
+  if (S.pre) return S.pre === "S" ? "▲ Going straight at the next junction" : `${S.pre === "L" ? "↰" : "↱"} Turning ${WORD[S.pre]} ahead`;
+  let d = 0, prev = cam;
+  for (const q of S.queue) {
+    d += dist(prev, q.ll); prev = q.ll;
+    if (!q.junction) continue;
+    if (!q.chosen || Math.abs(q.chosen.rel) <= 20) return "";   // first junction ahead decides; no turn there
+    const left = q.chosen.rel < 0;
+    return `${left ? "↰" : "↱"} Turning ${left ? "left" : "right"} ahead` + (q.chosen.desc ? " onto " + q.chosen.desc : "") + ` in ${Math.max(5, Math.round(d / 5) * 5)} m`;
+  }
+  return "";
 }
 
 export function pickIdx(k) {

@@ -13,7 +13,7 @@ export function mkE(d, h, all) {
   for (const l of fw) { const p = cl[cl.length - 1];
     if (p && l.rel - p.rel < 25) { if (Math.abs(l.rel) < Math.abs(p.rel)) cl[cl.length - 1] = l } else cl.push(l) }
   const back = links.filter(l => Math.abs(l.rel) > 150).sort((a, b) => Math.abs(b.rel) - Math.abs(a.rel))[0] || null;
-  const opts = cl.length ? cl : (back ? [back] : []);
+  const opts = cl;                                  // empty at a dead end: the car stops (↓ still turns around via `back`)
   return { pano: d.location.pano, heading: h, data: d, ll, opts, back, junction: opts.length >= 2 };
 }
 
@@ -38,7 +38,7 @@ export async function fill() {
       if (from.junction) { if (S.stopMode) break; from.chosen = optFor(from, "S") || from.opts[0] }
       else from.chosen = from.opts[0];
       S.mapDirty = true;
-      if (!from.chosen) { msg("End of the road"); break }
+      if (!from.chosen) { msg("End of the road. Press ↓ to turn around"); break }
     }
     const o = from.chosen, d = await getPano({ pano: o.pano });
     if (g !== S.gen) continue;
