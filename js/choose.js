@@ -29,11 +29,10 @@ export function pickDir(dir) {
   if (dir === "B") return uturn();
   const J = undecided();
   if (!J && !S.stopMode) {                                 // not stopping: the next junction may already be planned (auto-straight), so re-decide it
-    const k = S.queue.findIndex(q => q.junction);
+    const k = S.queue.findIndex(q => q.junction && optFor(q, dir));   // nearest planned junction that offers this turn
     if (k >= 0) {
-      const q = S.queue[k], o = optFor(q, dir);
-      if (!o) return flash("No such turn at the next junction");
-      q.chosen = o; S.queue.length = k + 1; S.gen++; S.mapDirty = true; fill(); return;
+      S.pre = null; showPre();
+      S.queue[k].chosen = optFor(S.queue[k], dir); S.queue.length = k + 1; S.gen++; S.mapDirty = true; fill(); return;
     }
   }
   if (!J) { S.pre = dir; showPre(); return }                // registered now, applied when the next junction is planned

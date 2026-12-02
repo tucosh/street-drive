@@ -1,5 +1,5 @@
 // Debug window: a google.com/maps Street View URL for the current view, to paste into another tab.
-// Uses the documented Maps URLs format (map_action=pano). Toggle with U or the HUD button.
+// Uses the documented Maps URLs format (map_action=pano). Toggle with the HUD "URL" button.
 import { $, FOV } from "./util.js";
 import { S } from "./state.js";
 

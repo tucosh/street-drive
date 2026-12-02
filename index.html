@@ -22,7 +22,7 @@
 
 <div id="hud" hidden>
   <button id="pp">Pause</button>
-  <button data-d="L">◀ Left</button><button data-d="S">▲ Ahead</button><button data-d="R">Right ▶</button><button data-d="B">▼ U-turn</button>
+  <button data-d="L">◀ Left</button><button data-d="S">▲ Ahead</button><button data-d="R">Right ▶</button>
   <label><input type="checkbox" id="stp"> Stop at junctions</label>
   <label>Speed <input id="spd" type="range" min="5" max="120" value="30"> <span id="spv">30</span> km/h</label>
   <select id="pre">
@@ -33,9 +33,9 @@
     <option value="48.8691505,2.2778827">Rue Spontini, Paris</option>
     <option value="45.5062367,-73.5765219">McGill</option>
   </select>
-  <input id="loc" placeholder="lat,lng or address"><button id="go">Go</button>
-  <button id="fs">Fullscreen</button><button id="dbgb" title="Show a Street View URL for this view (U)">URL</button>
-  <small>Space pause · arrows pick a turn (early is fine, Esc cancels) · A/D look 15° left/right · C centre · +/- speed · H hide</small>
+  <input id="loc" placeholder="lat,lng, address or Street View link" title="Paste a Google Maps / Street View link to start driving from that view"><button id="go">Go</button>
+  <button id="fs">Fullscreen</button><button id="dbgb" title="Show a Street View URL for this view">URL</button>
+  <small>Space pause · arrows pick a turn (early is fine, Esc cancels) · U U-turn · drag to look · double-click or C centre · +/- speed · H hide</small>
 </div>
 
 <script type="module" src="js/main.js"></script>

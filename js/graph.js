@@ -1,5 +1,5 @@
 // Street View graph: nodes, junction options, look-ahead planning, and starting a drive.
-import { LOOK, MPD, rad, sd, msg, flash } from "./util.js";
+import { LOOK, MPD, rad, sd, clamp, msg, flash } from "./util.js";
 import { S } from "./state.js";
 import { showPre } from "./choose.js";
 
@@ -27,7 +27,9 @@ export function optFor(J, dir) {
 }
 
 export const undecided = () => { const J = S.queue[S.queue.length - 1] || S.curr; return J && J.junction && !J.chosen ? J : null };
-export const blocked = () => S.stopMode && S.curr.junction && !S.curr.chosen;
+// The car waits at an undecided junction if "Stop at junctions" is on, or if there is no straight-ahead road to default to
+// (a T-junction): guessing a side there is how a missed → press used to turn left.
+export const blocked = () => S.curr.junction && !S.curr.chosen && (S.stopMode || !optFor(S.curr, "S"));
 
 // Plan ahead along the road. Stops at the first undecided junction.
 export async function fill() {
@@ -35,7 +37,11 @@ export async function fill() {
   while (S.queue.length < LOOK) {
     const g = S.gen, from = S.queue[S.queue.length - 1] || S.curr;
     if (!from.chosen) {
-      if (from.junction) { if (S.stopMode) break; from.chosen = optFor(from, "S") || from.opts[0] }
+      if (from.junction) {
+        const ahead = S.stopMode ? null : optFor(from, "S");       // default only when there is a straight-ahead road
+        if (!ahead) break;                                          // otherwise wait for the user's choice
+        from.chosen = ahead;
+      }
       else from.chosen = from.opts[0];
       S.mapDirty = true;
       if (!from.chosen) { msg("End of the road. Press ↓ to turn around"); break }
@@ -44,24 +50,39 @@ export async function fill() {
     if (g !== S.gen) continue;
     if (!d) { msg("Lost the trail"); break }
     const en = mkE(d, o.heading); en.via = o;                     // via = the link we arrived by (its desc is the road name)
-    if (en.junction && S.pre) { const p = optFor(en, S.pre); S.pre = null; showPre(); if (p) en.chosen = p; else flash("No such turn at the next junction") }
+    if (en.junction && S.pre) {                                     // a pre-picked turn waits for the first junction that has it
+      const p = optFor(en, S.pre);
+      if (p) { en.chosen = p; S.pre = null; showPre() }
+    }
     S.queue.push(en); S.mapDirty = true;
   }
   S.filling = false;
 }
 
+// v is "lat,lng" or an address, or { ll, heading, pano } from a pasted Street View URL (see parseurl.js).
 export async function start(v) {
   S.gen++; S.queue = []; S.slot = [null, null, null]; S.e = 0; S.rot = null; S.pre = null; S.trailPts = []; msg("Finding Street View…");
-  let ll;
-  const m = v.match(/^\s*(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)\s*$/);
-  if (m) ll = { lat: +m[1], lng: +m[3] };
-  else {
-    const r = await new google.maps.Geocoder().geocode({ address: v }).catch(() => null);
-    if (!r || !r.results[0]) return msg("Location not found (address search needs the Geocoding API)");
-    ll = r.results[0].geometry.location.toJSON();
+  let ll = null, heading = null, d = null;
+  if (typeof v === "object") {
+    ({ ll, heading } = v);
+    if (v.pano) d = await getPano({ pano: v.pano });                // exact panorama when the link has its id
+  } else {
+    const m = v.match(/^\s*(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)\s*$/);
+    if (m) ll = { lat: +m[1], lng: +m[3] };
+    else {
+      const r = await new google.maps.Geocoder().geocode({ address: v }).catch(() => null);
+      if (!r || !r.results[0]) return msg("Location not found (address search needs the Geocoding API)");
+      ll = r.results[0].geometry.location.toJSON();
+    }
   }
-  const d = await getPano({ location: ll, radius: 1500,
+  if (!d && ll) d = await getPano({ location: ll, radius: 1500,
     preference: google.maps.StreetViewPreference.NEAREST, source: google.maps.StreetViewSource.OUTDOOR });
   if (!d || !(d.links || []).length) return msg("No Street View coverage there");
-  S.curr = mkE(d, d.links[0].heading, true); S.i = 0; S.trailPts = [S.curr.ll]; S.mapDirty = true; msg(""); fill();
+  // Travel along the link closest to the requested view heading, and look the remaining angle (up to 90°) off-axis.
+  let h = d.links[0].heading;
+  if (heading != null) {
+    h = d.links.slice().sort((a, b) => Math.abs(sd(a.heading, heading)) - Math.abs(sd(b.heading, heading)))[0].heading;
+    S.look = S.lookTarget = clamp(sd(heading, h), -90, 90);
+  }
+  S.curr = mkE(d, h, true); S.i = 0; S.trailPts = [S.curr.ll]; S.mapDirty = true; msg(""); fill();
 }
